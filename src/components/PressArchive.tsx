@@ -1,8 +1,13 @@
 type Story = {title:string; outlet:string; date:string; kind:string; summary:string; url:string};
+function PressGroup({title,items}:{title:string;items:Story[]}) {
+  if (!items.length) return null;
+  return <details className="press-group"><summary>{title} <span className="count">{items.length}</span></summary><ul>{items.map(s=><li key={s.url}><p className="credit">{s.outlet} · {s.date}</p><h3><a href={s.url}>{s.title} ↗</a></h3><p>{s.summary}</p></li>)}</ul></details>;
+}
 export function PressArchive({archive}:{archive:{title:string;items:Story[]}}) {
   const [lead,...rest]=archive.items;
-  if(!lead) return null;
-  return <section id="press" className="press"><div className="eyebrow"><b className="dash"/>Media archive</div><h2>{archive.title}</h2>
-    <article className="cover-story"><div><div className="eyebrow">{lead.kind} · {lead.date}</div><h3>{lead.title}</h3><span className="byline">{lead.outlet}</span></div><div><p>{lead.summary}</p><a className="textlink" href={lead.url}>Read the feature ↗</a></div></article>
-    <div className="media-columns">{[true,false].map(tv=><div key={String(tv)}><h3 className="shelf-title">{tv?'In the studio':'From the magazines'}</h3>{rest.filter(s=>(s.kind==='Television')===tv).map(s=><article className="clipping" key={s.url}><p className="credit">{s.outlet} · {s.date}</p><h4><a href={s.url}>{s.title} <span aria-hidden="true">↗</span></a></h4><p>{s.summary}</p></article>)}</div>)}</div></section>
+  if (!lead) return null;
+  return <section id="press" className="chapter"><p className="kicker">Press & television</p><h2>{archive.title}</h2>
+    <article className="feature"><div><p className="kicker">{lead.outlet} · {lead.date}</p><h3>{lead.title}</h3></div><div><p>{lead.summary}</p><a className="textlink" href={lead.url}>Read the feature ↗</a></div></article>
+    <PressGroup title="Television appearances" items={rest.filter(s=>s.kind==='Television')}/><PressGroup title="Magazine features" items={rest.filter(s=>s.kind!=='Television')}/>
+  </section>;
 }

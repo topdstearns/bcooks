@@ -5,14 +5,16 @@ import {ChefGallery} from '@/components/ChefGallery';
 import {KitchenJournal} from '@/components/KitchenJournal';
 import {PressArchive} from '@/components/PressArchive';
 import './showcase.css';
-const cms=createCms({config});
-export default async function Home(){
-  const [entries,profile,coverage]=await Promise.all([cms.getEntries('plates'),cms.getEntry('profile','bobby'),cms.getEntry('press','coverage')]);
-  const plates=entries.map(x=>x.data).sort((a,b)=>a.order-b.order);
-  return <><header><a className="brand" href="#home" aria-label="B Cooks home">B<span>cooks</span><i>.</i></a><nav aria-label="Main navigation"><a href="#chef">The chef</a><a href="#press">Press & TV</a><a href="#portfolio">Plates</a></nav></header>
-    <main id="home"><section className="portrait-cover"><Image src="/images/avatar.jpg" fill priority sizes="100vw" alt="Bobby Stearns working at the stove"/><div className="cover-copy"><div className="eyebrow"><b className="dash"/>Kansas City, Missouri</div><h1>Bobby<br/><em>Stearns.</em></h1><p>From Independence Square to the studio kitchen.</p><a className="cover-link" href="#press">Explore press & television ↓</a></div></section>
-    <section id="chef" className="story-intro"><div><div className="eyebrow"><b className="dash"/>The chef</div><h2>{profile?.data.title}</h2></div><div><p>{profile?.data.description}</p><p>{profile?.data.experience}</p><a className="textlink" href="https://cafeveronarestaurant.com/about/">Chef profile at Café Verona ↗</a></div></section>
-    {coverage&&<PressArchive archive={coverage.data}/>}
-    <section id="portfolio" className="portfolio"><div className="sectionhead"><div><div className="eyebrow"><b className="dash"/>The portfolio</div><h2>Selected plates.</h2></div><a href="#journal" className="textlink">Kitchen journal ↓</a></div><ChefGallery plates={plates}/><div className="plates">{plates.map(p=><figure key={p.image}><Image src={p.image} width={540} height={600} alt={p.alt}/><figcaption><h3>{p.title}</h3></figcaption></figure>)}</div></section><KitchenJournal/></main>
-    <footer><a className="brand" href="#home">B<span>cooks</span>.</a><span>Kansas City, Missouri</span><a href="https://www.instagram.com/bobbycookskc/">Instagram ↗</a></footer></>
+
+const cms = createCms({config});
+export default async function Home() {
+  const [entries, profile, coverage] = await Promise.all([cms.getEntries('plates'), cms.getEntry('profile','bobby'), cms.getEntry('press','coverage')]);
+  const plates = entries.map(entry => entry.data).sort((a,b) => a.order-b.order);
+  return <><a className="skip" href="#home">Skip to content</a>
+    <header><div className="masthead"><a className="brand" href="#home" aria-label="B Cooks home">B<span>cooks</span>.</a><nav aria-label="Main navigation"><a href="#portfolio">Plates</a><a href="#press">Press & TV</a><a href="#chef">Bio</a></nav></div></header>
+    <main id="home"><section className="cover" aria-labelledby="chef-name"><div className="cover-copy"><p className="kicker">Chef portfolio <span>/</span> Kansas City, MO</p><h1 id="chef-name">Bobby <em>Stearns.</em></h1><p className="intro">From the kitchens of Independence Square to the set of Kansas City Live.</p><a className="story-link" href="#chef">Meet the chef <span aria-hidden="true">↓</span></a></div><figure className="portrait"><Image fill priority src="/images/avatar.jpg" alt="Bobby Stearns at work over the stove" sizes="(min-width: 800px) 52vw, 100vw"/></figure></section>
+    <section id="portfolio" className="chapter"><p className="kicker">The portfolio</p><h2>Selected plates.</h2><ChefGallery plates={plates}/></section>
+    {coverage && <PressArchive archive={coverage.data}/>}
+    <section id="chef" className="chapter biography"><div><p className="kicker">Biography</p><h2>{profile?.data.title}</h2></div><div><p className="lead">{profile?.data.description}</p><p>{profile?.data.experience}</p><a className="textlink" href="https://cafeveronarestaurant.com/about/">Chef profile at Café Verona ↗</a></div></section>
+    <KitchenJournal/></main><footer><a className="brand" href="#home" aria-label="B Cooks, back to top">B<span>cooks</span>.</a><a href="#home">Back to top ↑</a></footer></>;
 }

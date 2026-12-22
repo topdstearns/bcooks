@@ -19,6 +19,12 @@ items:
     kind: Recipe
     summary: Slow-braised pork shoulder and andouille anchor Bobby’s cold-weather chili.
     url: https://www.inkansascity.com/eat-drink/recipes/at-home-chef-bobby-stearns-offers-up-a-hearty-creole-chili-recipe/
+  - title: FOX4 KC and KC Spotlight
+    outlet: Ophelia’s chef biography
+    date: Broadcast dates not listed
+    kind: Television
+    summary: Ophelia’s credits Bobby with cooking appearances on FOX4 KC and KC Spotlight. This link opens the restaurant’s biography rather than a broadcast recording.
+    url: https://opheliasrestaurant.com/about/
   - title: Mother’s Day brunch at Ophelia’s
     outlet: KSHB · Kansas City Live
     date: May 2019
@@ -43,6 +49,24 @@ items:
     kind: Television
     summary: A Restaurant Week preview pairs warm butter cake with bananas cooked in dark rum.
     url: https://www.kshb.com/entertainment/kcl/food-kcl/recipe-ophelias-bananas-foster-rum-butter-cake
+  - title: The bacon watermelon dog
+    outlet: KSHB · Kansas City Live
+    date: June 2017
+    kind: Television
+    summary: Representing UpDog, Bobby tops grilled hot dogs with watermelon, bacon and crumbled feta for the Fourth of July.
+    url: https://www.kshb.com/entertainment/kcl/food-kcl/recipe-bacon-watermelon-dog
+  - title: Asiago and Italian stuffed zucchini
+    outlet: KSHB · Kansas City Live
+    date: May 2017
+    kind: Television
+    summary: In a Café Verona segment, Bobby fills zucchini with ricotta and spicy sausage, then finishes it with Asiago and basil.
+    url: https://www.kshb.com/entertainment/kcl/food-kcl/recipe-asiago-italian-stuffed-zucchini
+  - title: Fried green tomatoes
+    outlet: KSHB · Kansas City Live
+    date: May 2017
+    kind: Television
+    summary: A cornmeal crust and smoked poblano marmalade accompany Ophelia’s fried green tomatoes in this studio demonstration.
+    url: https://www.kshb.com/entertainment/kcl/food-kcl/recipe-fried-green-tomatoes
   - title: From the early clippings
     outlet: The Pitch
     date: 2013–2016
