@@ -1,5 +1,5 @@
 ---
 title: Behind the apron.
-description: Bobby Stearns is a Kansas City chef whose cooking starts with the season. His work in restaurant kitchens has shaped his approach to private dining, from the way a menu comes together to the final moments at the pass.
-experience: His kitchen experience includes serving as executive chef at Ophelia’s Restaurant & Inn and head chef at Grand Street Cafe.
+description: At Broadmoor Technical Center, Bobby learned baking techniques he still uses. At home, his grandmother taught him gooey butter cake. Both lessons found their way onto his Kansas City menus.
+experience: After earning his culinary degree at Johnson County Community College, Bobby led kitchens at Ophelia’s on Independence Square, Grand Street on the Plaza and The American Reserve at the Ambassador Hotel.
 ---
