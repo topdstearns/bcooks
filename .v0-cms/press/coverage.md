@@ -19,6 +19,18 @@ items:
     kind: Recipe
     summary: Slow-braised pork shoulder and andouille anchor Bobby’s cold-weather chili.
     url: https://www.inkansascity.com/eat-drink/recipes/at-home-chef-bobby-stearns-offers-up-a-hearty-creole-chili-recipe/
+  - title: Four courses for Kansas City Restaurant Week
+    outlet: KSHB 41
+    date: January 9, 2026
+    kind: Television
+    summary: Bobby walks reporter Claire Bradshaw through his winter menu at Ophelia’s as she follows how Restaurant Week helps feed Kansas Citians.
+    url: https://www.kshb.com/news/local-news/eating-out-during-kc-restaurant-week-this-year-fills-more-bellies-than-just-yours
+  - title: Bobby’s Thanksgiving turkey tips
+    outlet: KMBC 9
+    date: November 21, 2024
+    kind: Television
+    summary: At Ophelia’s, Bobby tells reporter Dorissa White why he brines his turkey and bastes it with butter.
+    url: https://www.kmbc.com/article/ophelias-restaurant-independence-shares-tips-for-thanksgiving-turkey/62980601
   - title: FOX4 KC and KC Spotlight
     outlet: Ophelia’s chef biography
     date: Broadcast dates not listed
