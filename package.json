@@ -15,7 +15,7 @@
 		"classnames": "^2.5.1",
 		"cookie": "^1.0.1",
 		"gray-matter": "^4.0.3",
-		"next": "^14.2.16",
+		"next": "^14.2.35",
 		"next-intl": "^3.23.5",
 		"next-mdx-remote": "^5.0.0",
 		"postcss": "^8.4.39",
@@ -27,7 +27,9 @@
 		"remark": "^15.0.1",
 		"remark-html": "^16.0.1",
 		"sass": "^1.77.6",
-		"sharp": "^0.33.4"
+		"sharp": "^0.33.4",
+		"v0-cms": "^0.2.2",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
 		"@csstools/postcss-global-data": "^2.1.1",
