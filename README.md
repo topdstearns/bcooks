@@ -1,3 +1,11 @@
+# Bobby Stearns · bcooks.com
+
+Vercel serves the static portfolio from `dist/`. Its build runs `node check.mjs` and needs no dependency install. Edit the homepage, gallery and press links in `dist/index.html`, styling in `dist/style.css` and interactions in `dist/portfolio.js`. Use `python -m http.server 8000 --directory dist` to view locally.
+
+The older Next.js source and its setup instructions are retained below for reference. Those development commands run the previous site.
+
+---
+
 # **Build your portfolio with Once UI's Magic Portfolio**
 
 Magic Portfolio was built with [Once UI](https://once-ui.com) for [Next.js](https://nextjs.org). It requires Node.js v18.17+.
