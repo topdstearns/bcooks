@@ -1,0 +1,132 @@
+[
+  {
+    "file": "img-03.jpg",
+    "title": "Seared scallops",
+    "subtitle": "Sweet peppers & fresh herbs",
+    "story": "Three scallops sit crust side up. A deep golden sear covers each one, with little cubes of red and yellow pepper tucked between them. The last thing on the plate is a scattering of fresh herbs.",
+    "details": [
+      "Scallops",
+      "Sweet peppers",
+      "Fresh herbs"
+    ],
+    "technique": "Searing",
+    "alt": "Golden seared scallops with diced red and yellow peppers and herbs."
+  },
+  {
+    "file": "img-10.jpg",
+    "title": "Charred octopus",
+    "subtitle": "Fingerling potatoes & arugula",
+    "story": "A dark rim of char gives way to the pale center of each thick slice of octopus. The little potatoes get their own golden edges, and peppery arugula catches the juices from both.",
+    "details": [
+      "Octopus",
+      "Fingerling potatoes",
+      "Arugula"
+    ],
+    "technique": "Grilling",
+    "alt": "Grilled octopus with charred edges, roasted potatoes and greens."
+  },
+  {
+    "file": "img-08.jpg",
+    "title": "Glazed chop",
+    "subtitle": "Creamy macaroni & chives",
+    "story": "At the pass, the light catches the glaze on a thick bone-in chop. The best part might be the few elbows of macaroni tucked underneath, right where the juices run.",
+    "details": [
+      "Bone-in chop",
+      "Elbow macaroni",
+      "Chives"
+    ],
+    "technique": "Glazing",
+    "alt": "A glazed bone-in chop over creamy macaroni at the kitchen pass."
+  },
+  {
+    "file": "img-01.jpg",
+    "title": "Grilled watermelon",
+    "subtitle": "Dark glaze & greens",
+    "story": "A thick cut gives the watermelon enough time on the grill to pick up a dark stripe of char while the center stays juicy. A fine line of glaze circles the plate.",
+    "details": [
+      "Watermelon",
+      "Dark glaze",
+      "Greens"
+    ],
+    "technique": "Grilling",
+    "alt": "Thick slabs of watermelon with dark grill marks, glaze and greens."
+  },
+  {
+    "file": "img-09.jpg",
+    "title": "Blackened fish",
+    "subtitle": "Charred lemon, corn & avocado",
+    "story": "The lemon goes on the heat, too. Squeeze it over the blackened fillets and let the juice run through the sweet corn, slivers of red onion and avocado.",
+    "details": [
+      "Sweet corn",
+      "Red onion",
+      "Avocado"
+    ],
+    "technique": "Blackening",
+    "alt": "Blackened fillets with bright corn, red onion, avocado and seared lemon."
+  },
+  {
+    "file": "img-05.jpg",
+    "title": "Steak & potatoes",
+    "subtitle": "Green beans & thick-cut wedges",
+    "story": "Thick potato wedges fan out beside slices of steak, pink in the middle and dark along the edges. Save a wedge to drag through the sauce at the end.",
+    "details": [
+      "Sliced steak",
+      "Potato wedges",
+      "Green beans"
+    ],
+    "technique": "Searing",
+    "alt": "Pink slices of steak with pan sauce, thick potato wedges and green beans."
+  },
+  {
+    "file": "img-02.jpg",
+    "title": "Tacos on the line",
+    "subtitle": "Red onion, herbs & crumbled cheese",
+    "story": "A whole order takes shape at once. The tortillas lie open across the prep table, each with a few pink ribbons of onion, a spoonful of sauce and a scattering of white cheese.",
+    "details": [
+      "Red onion",
+      "Fresh herbs",
+      "Crumbled cheese"
+    ],
+    "technique": "Plating",
+    "alt": "An entire prep table filled with tortillas, cheese, red onions and herbs."
+  },
+  {
+    "file": "img-07.jpg",
+    "title": "Stacked on toast",
+    "subtitle": "Sliced beef & melted cheese",
+    "story": "One cut through the sandwich reveals just how much beef fits between two slices of toast. Even after the halves are stacked, a thin strand of melted cheese still joins them.",
+    "details": [
+      "Sliced beef",
+      "Melted cheese",
+      "Toasted bread"
+    ],
+    "technique": "Toasting",
+    "alt": "A beef sandwich split in two and stacked to show the layers."
+  },
+  {
+    "file": "project-01-cover-01.jpg",
+    "title": "Chicken & waffles",
+    "subtitle": "Fried egg & syrup",
+    "story": "A sunny-side-up egg sits over grill-marked chicken. Break the yolk and it runs into the deep pockets of the waffle. The syrup comes on the side, so the pour is yours.",
+    "details": [
+      "Grilled chicken",
+      "Waffle",
+      "Fried egg"
+    ],
+    "technique": "Grilling",
+    "alt": "A golden waffle topped with chicken and a sunny-side-up egg."
+  },
+  {
+    "file": "project-01-cover-02.jpg",
+    "title": "Baked blueberries",
+    "subtitle": "Warm berries & cream",
+    "story": "The berries have bubbled right over the rim. A few whole blueberries sit on the golden crumbs around a swirl of cream. Dig down to the warm fruit while the top is still crisp.",
+    "details": [
+      "Blueberries",
+      "Crumb topping",
+      "Cream"
+    ],
+    "technique": "Baking",
+    "alt": "Blueberries bubble over a ramekin under a swirl of cream."
+  }
+]
