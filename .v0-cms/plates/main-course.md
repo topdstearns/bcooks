@@ -1,6 +1,6 @@
 ---
-title: The main course
-image: /images/gallery/img-08.jpg
-alt: A seared filet topped with shrimp, served over creamy pasta at the kitchen pass
+title: Seared scallops
+image: /images/gallery/img-03.jpg
+alt: Golden scallops with bright herbs and small florets on a white plate
 order: 1
 ---

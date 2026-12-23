@@ -1,6 +1,6 @@
 ---
-title: A study in season
-image: /images/gallery/img-09.jpg
-alt: A colorful plated entrée with charred lemon, corn and fresh herbs
+title: Steak & roasted vegetables
+image: /images/gallery/img-05.jpg
+alt: Slices of pink-centered steak beside roasted carrots, potato wedges and green beans
 order: 2
 ---
