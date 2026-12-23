@@ -3,15 +3,14 @@
 import { useState, useRef, useEffect, useId, type ReactNode, type FormEvent } from 'react'
 import { count, ig, photo, films, topics, type Collection, type Dish } from '@/lib/model'
 import career from '@/lib/content/career.json'
-import recipes from '@/lib/content/recipes.json'
+import { Cover, Mastheads } from './Front'
+import Notes from './Notes'
+import Burger from './Burger'
+import { Special, Pairings } from './Features'
 import Wordmark from './Wordmark'
-import Archive from './Archive'
-import { Play } from './Play'
+import Archive, { Copy } from './Archive'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
-const clips = ['bobby-stearns.jpg', 'img-10.jpg', 'project-01-avatar-02.jpg']
-const sceneLabels = ['At the stove', 'Charred octopus', 'Plating at the pass']
-const seconds = [12, 5.5, 6]
 const careerPhotos = [
   'project-01-image-02.jpg',
   'project-01-avatar-03.jpg',
@@ -64,17 +63,7 @@ function ContactLink({ footer = false, onOpen }: { footer?: boolean; onOpen?: ()
       {footer ? (
         <>
           Instagram
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M3 17 17 3M4 3h13v13" />
-          </svg>
+          <InstagramIcon />
         </>
       ) : (
         <>
@@ -116,7 +105,7 @@ function Pic({
     </picture>
   )
 }
-function Header({ inquire, media }: { inquire?: () => void; media: boolean }) {
+function Header({ inquire, media, notes }: { inquire?: () => void; media: boolean; notes: boolean }) {
   const [open, set] = useState(false),
     [moved, scroll] = useState(false)
   const btn = useRef<HTMLButtonElement>(null)
@@ -129,10 +118,15 @@ function Header({ inquire, media }: { inquire?: () => void; media: boolean }) {
         btn.current?.focus()
       }
     }
+    const outside = (e: PointerEvent) => {
+      if (open && e.target instanceof Element && !e.target.closest('.mast')) set(false)
+    }
+    document.addEventListener('pointerdown', outside)
     check()
     window.addEventListener('scroll', check, { passive: true })
     window.addEventListener('keydown', close)
     return () => {
+      document.removeEventListener('pointerdown', outside)
       window.removeEventListener('scroll', check)
       window.removeEventListener('keydown', close)
     }
@@ -141,19 +135,27 @@ function Header({ inquire, media }: { inquire?: () => void; media: boolean }) {
     <header
       className={'mast ' + (moved ? 'fixed ' : '') + (open ? 'open ' : '') + (media ? 'solid' : '')}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) set(false)
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) set(false)
       }}
     >
       <a className="skip" href="#main">
         Skip to content
       </a>
       <div className="bar frame">
-        <a className="brand" aria-label="Bcooks home" href={media ? '/' : '#home'} onClick={() => set(false)}>
+        <a
+          className="brand"
+          aria-label="Bcooks home"
+          href={media || notes ? '/' : '#home'}
+          onClick={() => set(false)}
+        >
           <Wordmark />
         </a>
         <nav id="menu" aria-label="Main" onClick={() => set(false)}>
           <a href="/#food">The food</a>
           <a href="/#story">His story</a>
+          <a href="/notes" aria-current={notes ? 'page' : undefined}>
+            Kitchen notes
+          </a>
           <a href="/media" aria-current={media ? 'page' : undefined}>
             Media room
           </a>
@@ -195,110 +197,6 @@ function Header({ inquire, media }: { inquire?: () => void; media: boolean }) {
         </div>
       </div>
     </header>
-  )
-}
-function Hero({ play, busy }: { play: () => void; busy: boolean }) {
-  const [n, scene] = useState(0),
-    [running, run] = useState(false),
-    [hidden, hide] = useState(false)
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const changed = () => run(!reduced.matches)
-    const check = () =>
-      hide(document.hidden || Boolean(ref.current && ref.current.getBoundingClientRect().bottom < 0))
-    changed()
-    check()
-    reduced.addEventListener('change', changed)
-    window.addEventListener('scroll', check, { passive: true })
-    document.addEventListener('visibilitychange', check)
-    return () => {
-      window.removeEventListener('scroll', check)
-      document.removeEventListener('visibilitychange', check)
-      reduced.removeEventListener('change', changed)
-    }
-  }, [])
-  const moving = running && !hidden && !busy
-  useEffect(() => {
-    if (!moving || !matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setTimeout(() => scene((n + 1) % clips.length), seconds[n] * 1000)
-    return () => window.clearTimeout(id)
-  }, [moving, n])
-  return (
-    <section
-      ref={ref}
-      className={'hero scene' + n + (moving ? ' moving' : '')}
-      id="home"
-      aria-label="Bobby Stearns"
-    >
-      <div className="cinema" aria-hidden="true">
-        {clips.map((f, i) => (
-          <div key={f} className={'shot shot' + i + (i === n ? ' on' : '')}>
-            <img src={photo(f)} alt="" fetchPriority={i === 0 ? 'high' : 'low'} />
-          </div>
-        ))}
-        <div className="shade" />
-      </div>
-      <div className="frame heroBody">
-        <div className="identity">
-          <p className="kicker heroRole">
-            Executive chef <i /> Kansas City, MO
-          </p>
-          <h1>
-            <span className="first">
-              <span>Bobby</span>
-              <i className="knifeSeal" aria-hidden="true" />
-            </span>{' '}
-            <span className="last">
-              <span>
-                Stearns<b>.</b>
-              </span>
-            </span>
-          </h1>
-          <button onClick={play} className="watch">
-            <span className="play">
-              <Play />
-            </span>
-            <span>
-              Watch Bobby cook
-              <small>
-                Great Day KC <i /> 03:58
-              </small>
-            </span>
-          </button>
-        </div>
-        <div className="sceneControls" role="group" aria-label="Kitchen photographs">
-          {clips.map((item, index) => (
-            <button
-              key={item}
-              className="sceneSelect"
-              aria-pressed={n === index}
-              aria-label={'Show ' + sceneLabels[index]}
-              onClick={() => {
-                scene(index)
-                run(false)
-              }}
-            >
-              <img src={'/images/' + item.replace('.jpg', '-480.webp')} alt="" />
-              {index === n && (
-                <span
-                  className="timeLine"
-                  onAnimationEnd={() => scene((index + 1) % clips.length)}
-                  style={{ animationDuration: seconds[n] + 's' }}
-                />
-              )}
-            </button>
-          ))}
-          <button
-            className="pause"
-            aria-label={running ? 'Pause slideshow' : 'Play slideshow'}
-            onClick={() => run(!running)}
-          >
-            {running ? <span /> : <Play />}
-          </button>
-        </div>
-      </div>
-    </section>
   )
 }
 function Dishes({ data, open }: { data: Dish[]; open: (i: number) => void }) {
@@ -433,18 +331,23 @@ function Storyline() {
             <h2>
               His story<b>.</b>
             </h2>
-            <blockquote>“This is fine dining that doesn’t take itself too seriously.”</blockquote>
+            <blockquote>
+              “I don’t think you need to wear a chef coat for people to know you throw down.”
+            </blockquote>
             <a
               className="source"
               href="https://www.thepitchkc.com/ophelias-chef-bobby-stearns-is-one-of-the-guys/"
               {...ext}
             >
-              Bobby in The Pitch
+              Bobby in The Pitch, 2013
             </a>
             <p>
-              Bobby learned to bake gooey butter cake with his grandmother. Years later, at Ophelia’s on
-              Independence Square, he worked peanut butter cookie dough from the soda fountain down the street
-              into the recipe.
+              Bobby learned to bake{' '}
+              <a className="storyLink" href="/notes#cake">
+                gooey butter cake
+              </a>{' '}
+              with his grandmother. He still knows the recipe by heart. At Ophelia’s on Independence Square,
+              he made a peanut butter version.
             </p>
             <p>
               Today he runs the kitchen at Ophelia’s. On Savor nights he brings it into the dining room,
@@ -513,85 +416,6 @@ function Storyline() {
     </section>
   )
 }
-function SelectMedia({ showFilm }: { showFilm: (i: number) => void }) {
-  const portrait = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const vid = portrait.current
-    if (
-      !vid ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
-    )
-      return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          void vid.play().catch(() => {})
-          io.disconnect()
-        }
-      },
-      { threshold: 0.55 },
-    )
-    io.observe(vid)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <section className="paper featured" id="press">
-      <div className="frame">
-        <div className="sectionHead reveal">
-          <div>
-            <p className="kicker">Interviews & recipes</p>
-            <h2>
-              Off the line<b>.</b>
-            </h2>
-          </div>
-          <a className="textLink" href="/media">
-            Full media room
-          </a>
-        </div>
-        <div className="editions">
-          <button className="portrait" onClick={() => showFilm(2)}>
-            <video
-              ref={portrait}
-              muted
-              playsInline
-              preload="none"
-              aria-hidden="true"
-              poster="/film/portrait.webp"
-              src="/film/portrait.mp4"
-            />
-            <span className="screenText">
-              <span className="meta">Polly’s Pop &nbsp; / &nbsp; 01:08</span>
-              <strong>Behind Polly-Q</strong>
-            </span>
-            <span className="play">
-              <Play />
-            </span>
-          </button>
-          <div className="selectLinks">
-            <p className="deck">From the family recipe box to the morning news.</p>
-            <button onClick={() => showFilm(1)}>
-              <span>
-                <span className="meta">KMBC 9 &nbsp; / &nbsp; 01:28</span>
-                <strong>Mother’s Day at Ophelia’s</strong>
-              </span>
-              <Play />
-            </button>
-            {recipes.slice(0, 2).map((item) => (
-              <a key={item.url} href={item.url} onClick={() => count('press')} {...ext}>
-                <span>
-                  <span className="meta">{item.source} &nbsp; / &nbsp; Recipe</span>
-                  <strong>{item.title}</strong>
-                </span>
-                <span className="coverIcon" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
 function Footer({ inquire }: { inquire?: () => void }) {
   return (
     <footer id="contact" className="night">
@@ -625,7 +449,7 @@ function Footer({ inquire }: { inquire?: () => void }) {
           <a href="https://opheliasrestaurant.com/" {...ext}>
             Ophelia’s
           </a>
-          <a href="#home">Back to top</a>
+          <a href="#main">Back to top</a>
         </div>
       </div>
     </footer>
@@ -677,23 +501,46 @@ function Modal({
     </dialog>
   )
 }
-function PlateView({ data, first, close }: { data: Dish[]; first: number; close: () => void }) {
-  const [i, at] = useState(first),
-    dish = data[i]
+function plateAnchor(data: Dish[], index: number) {
+  const slug = (name: string) =>
+    name
+      .normalize('NFKD')
+      .toLowerCase()
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'dish'
+  const base = slug(data[index].title)
+  const repeats = data.slice(0, index).filter((d) => slug(d.title) === base).length
+  return '#plate/' + base + (repeats ? '.' + (repeats + 1) : '')
+}
+function PlateView({
+  data,
+  first: i,
+  close,
+  change,
+}: {
+  data: Dish[]
+  first: number
+  close: () => void
+  change: (n: number) => void
+}) {
+  const dish = data[i]
   const start = useRef([0, 0]),
     scroller = useRef<HTMLDivElement>(null)
   function next(step: number) {
-    at((v) => (v + step + data.length) % data.length)
+    change((i + step + data.length) % data.length)
     scroller.current?.scrollTo(0, 0)
   }
   useEffect(() => {
     function handle(e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLTextAreaElement || data.length === 1)
+        return
       if (e.key === 'ArrowLeft') next(-1)
       if (e.key === 'ArrowRight') next(1)
     }
     window.addEventListener('keydown', handle)
     return () => window.removeEventListener('keydown', handle)
-  }, [data.length])
+  }, [i, data.length, change])
   useEffect(() => {
     count('dish')
   }, [i])
@@ -726,6 +573,13 @@ function PlateView({ data, first, close }: { data: Dish[]; first: number; close:
               <li key={n}>{d}</li>
             ))}
           </ul>
+          <div className="pr sharePlate">
+            <Copy
+              key={i}
+              label="Copy plate link"
+              get={() => new URL(plateAnchor(data, i), location.href).href}
+            />
+          </div>
         </div>
       </div>
       <div className="slideNav">
@@ -742,7 +596,17 @@ function PlateView({ data, first, close }: { data: Dish[]; first: number; close:
     </Modal>
   )
 }
-function FilmView({ index, close }: { index: number; close: () => void }) {
+function FilmView({
+  index,
+  close,
+  start = 0,
+  alternate,
+}: {
+  index: number
+  close: () => void
+  start?: number
+  alternate: () => void
+}) {
   const film = films[index],
     [error, broke] = useState(false)
   const [source] = useState(() =>
@@ -761,6 +625,13 @@ function FilmView({ index, close }: { index: number; close: () => void }) {
           <a className="textLink" {...ext} href={film.src}>
             Open the original
           </a>
+          {index !== 2 && (
+            <p>
+              <button type="button" className="textLink" onClick={alternate}>
+                Watch Bobby’s captioned Polly-Q film
+              </button>
+            </p>
+          )}
         </div>
       ) : (
         <video
@@ -771,6 +642,9 @@ function FilmView({ index, close }: { index: number; close: () => void }) {
           playsInline
           poster={film.poster}
           src={source}
+          onLoadedMetadata={(e) => {
+            if (start > 0 && e.currentTarget.currentTime < 1) e.currentTarget.currentTime = start
+          }}
           onError={(event) => {
             if (event.target === event.currentTarget && event.currentTarget.error) broke(true)
           }}
@@ -889,25 +763,65 @@ function Inquiry({ preview, close }: { preview: boolean; close: () => void }) {
     </Modal>
   )
 }
-type Overlay = { type: 'film' | 'dish' | 'inquiry'; index: number }
+type Overlay = { type: 'film' | 'dish' | 'inquiry'; index: number; start?: number }
 export default function Portfolio({
   content,
   media = false,
+  notes = false,
   connected,
   preview,
 }: {
   content: Collection
   media?: boolean
+  notes?: boolean
   connected: boolean
   preview: boolean
 }) {
   const [overlay, set] = useState<Overlay | null>(null)
   const inquire = connected ? () => set({ type: 'inquiry', index: 0 }) : undefined
-  const showFilm = (index: number) => {
-    set({ type: 'film', index })
+  const showFilm = (index: number, start = 0) => {
+    set({ type: 'film', index, start })
     count('film')
   }
-  const close = () => set(null)
+  const coverDish = Math.max(
+    0,
+    content.dishes.findIndex((d) => d.file === 'img-10.jpg'),
+  )
+  const openedHere = useRef(false)
+  const plate = (index: number, first: boolean) => {
+    try {
+      const url = plateAnchor(content.dishes, index)
+      if (first) {
+        window.history.pushState({ ...window.history.state, bcooksPlate: true }, '', url)
+        openedHere.current = true
+      } else window.history.replaceState(window.history.state, '', url)
+    } catch {
+      /* The viewer still works when a browser restricts navigation. */
+    }
+    set({ type: 'dish', index })
+  }
+  const close = () => {
+    set(null)
+    if (overlay?.type !== 'dish' || !location.hash.startsWith('#plate/')) return
+    if (openedHere.current && history.state?.bcooksPlate) history.back()
+    else history.replaceState(history.state, '', location.pathname + location.search)
+  }
+  useEffect(() => {
+    if (media || notes) return
+    const restore = () => {
+      const index = location.hash.startsWith('#plate/')
+        ? content.dishes.findIndex((_, n) => plateAnchor(content.dishes, n) === location.hash)
+        : -1
+      set((v) => (index >= 0 ? { type: 'dish', index } : v?.type === 'dish' ? null : v))
+    }
+    restore()
+    window.addEventListener('popstate', restore)
+    window.addEventListener('hashchange', restore)
+    return () => {
+      window.removeEventListener('popstate', restore)
+      window.removeEventListener('hashchange', restore)
+    }
+  }, [media, notes, content.dishes])
   useEffect(() => {
     count('view')
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -936,11 +850,11 @@ export default function Portfolio({
           clearProps: 'strokeDasharray,strokeDashoffset',
         },
       )
-      const heads = document.querySelectorAll('.identity h1 span>span')
+      const heads = document.querySelectorAll('.cover h1>span')
       if (heads.length && scrollY < 80)
         gsap.fromTo(
           heads,
-          { yPercent: 12, autoAlpha: 0.76 },
+          { yPercent: 4, autoAlpha: 0.92 },
           { yPercent: 0, autoAlpha: 1, stagger: 0.09, duration: 0.96, ease: 'power4.out', clearProps: 'all' },
         )
     }
@@ -977,22 +891,48 @@ export default function Portfolio({
   }, [])
   return (
     <div data-counts={connected ? 'enabled' : undefined} className={'folio' + (media ? ' media' : '')}>
-      <Header media={media} inquire={inquire} />
+      <Header notes={notes} media={media} inquire={inquire} />
       <main id="main">
-        {media ? (
+        {notes ? (
+          <>
+            <Notes play={showFilm} />
+            <Burger />
+          </>
+        ) : media ? (
           <Archive content={content} showFilm={showFilm} />
         ) : (
           <>
-            <Hero play={() => showFilm(0)} busy={!!overlay} />
-            <Dishes data={content.dishes} open={(i) => set({ type: 'dish', index: i })} />
+            <Cover
+              play={() => showFilm(0)}
+              dish={content.dishes[coverDish]}
+              open={() => plate(coverDish, true)}
+            />
+            <Mastheads />
+            <Dishes data={content.dishes} open={(i) => plate(i, true)} />
+            <Special />
             <Storyline />
-            <SelectMedia showFilm={showFilm} />
+            <Pairings play={showFilm} blocked={!!overlay} />
           </>
         )}
       </main>
       <Footer inquire={inquire} />
-      {overlay?.type === 'dish' && <PlateView data={content.dishes} first={overlay.index} close={close} />}
-      {overlay?.type === 'film' && <FilmView index={overlay.index} close={close} />}
+      {overlay?.type === 'dish' && (
+        <PlateView
+          data={content.dishes}
+          first={overlay.index}
+          close={close}
+          change={(i) => plate(i, false)}
+        />
+      )}
+      {overlay?.type === 'film' && (
+        <FilmView
+          key={overlay.index}
+          alternate={() => showFilm(2)}
+          index={overlay.index}
+          start={overlay.start}
+          close={close}
+        />
+      )}
       {connected && overlay?.type === 'inquiry' && <Inquiry preview={preview} close={close} />}
     </div>
   )

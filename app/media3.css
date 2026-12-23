@@ -1,0 +1,554 @@
+/* V3 media room. Keep these rules after the shared portfolio typography. */
+.folio .pr .roomTop {
+  padding: clamp(158px, 11.5vw, 217px) 0 clamp(18px, 1.6vw, 36px);
+}
+.pr :is(#archive, #watch, #resources) {
+  scroll-margin-top: 24px;
+}
+.pr .pr-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.folio .pr .pr-lead h1,
+.folio .pr .archive h2,
+.folio .pr .resources h2 {
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.folio .pr .pr-lead h1 {
+  font-size: min(12.35vw, 14.4rem);
+}
+.folio .pr .archive h2 {
+  font-size: min(7.6vw, 9.1rem);
+}
+.folio .pr .resources h2 {
+  font-size: min(10vw, 12rem);
+}
+.folio .pr .roomTop .kicker {
+  font:
+    500 0.875rem/1.4 Mono,
+    monospace;
+  letter-spacing: 0.085em;
+  margin-bottom: 1.75rem;
+}
+.pr .pr-pass {
+  display: block;
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  width: clamp(215px, 20vw, 340px);
+  margin: -2.9rem 2% 0 0;
+  background: var(--paper);
+  color: var(--night);
+  transform: rotate(5deg);
+  box-shadow: 8px 11px 20px #0004;
+  transition: transform 0.45s var(--ease);
+}
+.pr .pr-pass:focus-visible,
+.pr .pr-pass:hover {
+  transform: rotate(0) translateY(-6px);
+}
+.pr .pr-band,
+.pr .pr-slip,
+.pr .pr-get {
+  display: flex;
+  align-items: center;
+}
+.pr .pr-band {
+  justify-content: space-between;
+  padding: 0.5rem 0.9rem;
+  background: var(--ember);
+  font:
+    500 0.83rem/1.4 Mono,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.125em;
+}
+.pr .pr-slip {
+  gap: 6%;
+  padding: 0.85rem 0.9rem;
+  font:
+    400 clamp(1.25rem, 1.85vw, 2.05rem) / 1.1 Display,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+}
+.pr .pr-slip img {
+  width: 24%;
+  height: auto;
+  aspect-ratio: 0.83;
+  filter: grayscale(1);
+}
+.pr .pr-slip small {
+  display: block;
+  font:
+    500 0.75rem/1.3 Mono,
+    monospace;
+  letter-spacing: 0.01em;
+  margin-top: 0.42rem;
+}
+.pr .pr-get {
+  position: relative;
+  justify-content: center;
+  gap: 0.55rem;
+  border-top: 1px dashed #39352f9c;
+  padding: 0.75rem 0;
+  font:
+    700 0.97rem/1.25 Body,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pr .pr-get:before,
+.pr .pr-get:after {
+  content: '';
+  position: absolute;
+  top: -0.47rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 100%;
+  background: var(--night);
+}
+.pr .pr-get:before {
+  left: -0.45rem;
+}
+.pr .pr-get:after {
+  right: -0.45rem;
+}
+.pr .roomMenu {
+  margin-top: clamp(2rem, 3.1vw, 4rem);
+  padding-top: 1.1rem;
+}
+.pr .roomMenu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pr .watchList {
+  padding-block: clamp(44px, 5vw, 115px);
+}
+.pr .broadcast {
+  min-width: 0;
+}
+.pr .broadcast .meta {
+  font:
+    500 0.82rem/1.4 Mono,
+    monospace;
+  letter-spacing: 0.035em;
+}
+.pr .broadcast strong {
+  font-size: clamp(1.45rem, 2.1vw, 2.25rem);
+}
+.pr .broadcast .print img {
+  position: absolute;
+  inset: 0;
+}
+.pr .broadcast:focus-visible .play,
+.pr .broadcast:hover .play {
+  background: var(--paper);
+}
+.pr .archive .sectionHead {
+  gap: 1.6rem;
+  align-items: flex-end;
+  flex-direction: row;
+  margin-bottom: 2.3rem;
+}
+.pr .archive .search {
+  width: min(38vw, 30rem);
+  flex-shrink: 0;
+}
+.pr .archive .search input {
+  min-width: 0;
+}
+.pr .pr-tools,
+.pr .pr-result,
+.pr .pr-copy,
+.pr .pr-brief,
+.pr .pr-desk {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pr .pr-tools {
+  justify-content: space-between;
+  gap: 0.95rem 2rem;
+  margin: 0 0 1.4rem;
+}
+.pr .formats {
+  margin: 0;
+}
+.pr .formats button {
+  min-height: 44px;
+}
+.pr .pr-result {
+  gap: 0.35rem 1.2rem;
+}
+.pr .pr-result [role='status'],
+.pr .pr-date,
+.pr .pr-brief span,
+.pr .photoDownloads em {
+  font:
+    500 0.81rem/1.35 Mono,
+    monospace;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.pr .pr-copy,
+.pr .pr-clear {
+  gap: 0.56rem;
+  min-height: 44px;
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+.pr .pr-clear {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.pr .pr-copy:hover span,
+.pr .pr-copy:focus-visible span,
+.pr .pr-rows a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-decoration-color: var(--ember);
+  text-underline-offset: 0.25em;
+}
+.pr .pr-manual {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90%, 30rem);
+  height: fit-content;
+  padding: 1.6rem;
+  background: var(--paper);
+  color: var(--night);
+  border: 0;
+}
+.pr .pr-manual textarea {
+  width: 100%;
+  margin: 1rem 0;
+  display: block;
+  resize: vertical;
+  font-size: 1rem;
+}
+.pr .pr-manual .filled {
+  margin: 0;
+}
+.pr .pr-rows li {
+  border-top: var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: 2rem;
+  transition: background 0.23s ease;
+}
+.pr .pr-rows li:last-child {
+  border-bottom: var(--rule);
+}
+.pr .pr-rows li:has(a:hover) {
+  background: color-mix(in srgb, var(--ember) 5%, transparent);
+}
+.pr .pr-rows a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24% 1fr 4.3rem;
+  gap: 1.2rem;
+  padding-block: clamp(20px, 2.2vw, 36px);
+  scroll-margin-top: 40px;
+  overflow-wrap: anywhere;
+}
+.pr .pr-outlet {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.06rem, 1.33vw, 1.65rem);
+}
+.pr .pr-rows strong {
+  font-weight: 450;
+  font-size: clamp(1rem, 1.33vw, 1.6rem);
+  letter-spacing: -0.01em;
+}
+.pr .pr-date {
+  text-align: right;
+}
+.pr .pr-one {
+  justify-content: flex-start;
+  border-left: var(--rule);
+  padding-left: 1rem;
+}
+.pr .pr-one,
+.pr .pr-one span {
+  font-size: 0.875rem;
+}
+.pr .pr-desk {
+  gap: 1.2rem;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  border-block: 1px dashed currentColor;
+  margin-top: clamp(2.2rem, 4vw, 5.3rem);
+  padding: 1.8rem 0;
+}
+.pr .pr-desk h3 {
+  font:
+    400 clamp(2rem, 3.25vw, 4rem) / 1.1 Display,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.pr .pr-desk p {
+  margin-top: 0.6rem;
+  max-width: 55ch;
+}
+.pr .pr-brief {
+  flex: none;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0.95rem 1.35rem;
+  font-weight: 650;
+  border-radius: 3rem;
+  color: var(--paper);
+  background: var(--night);
+  transition:
+    background 0.26s ease,
+    color 0.26s ease;
+}
+.pr .pr-brief span {
+  border-left: 1px solid #9998;
+  padding-left: 0.86rem;
+}
+.pr .pr-brief:hover {
+  background: var(--ember);
+  color: var(--night);
+}
+.pr .photoDownloads em {
+  display: block;
+  margin-top: 0.45rem;
+  color: #cac9c1;
+  letter-spacing: 0;
+}
+.pr .photoDownloads img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.78;
+}
+.pr .photoDownloads a:nth-child(2) img {
+  object-position: 40% 50%;
+}
+.pr .photoDownloads a:nth-child(3) img {
+  object-position: 38% 50%;
+}
+.pr .photoDownloads .creditLink {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.pr .bioDrop[open] .pr-copy {
+  margin: 0.45rem 0 1rem;
+}
+@media (max-width: 1000px) {
+  .folio .pr .pr-lead h1 {
+    font-size: 11.35vw;
+  }
+  .pr .pr-pass {
+    margin-right: 1%;
+  }
+  .pr .pr-rows li {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .pr .pr-one {
+    position: relative;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    min-width: 44px;
+  }
+  .pr .pr-one span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .pr .pr-one[data-copied] {
+    background: var(--ember);
+    border-radius: 50%;
+  }
+  .pr .archive .sectionHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .pr .archive .search {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+  .folio .pr .archive h2 {
+    font-size: 10.9vw;
+  }
+  .folio .pr .resources h2 {
+    font-size: 12vw;
+  }
+  .pr .pr-tools {
+    gap: 0.4rem;
+    margin-bottom: 0.74rem;
+  }
+  .pr .pr-result {
+    width: 100%;
+  }
+  .pr .pr-result .pr-copy {
+    margin-left: auto;
+  }
+  .pr .pr-rows a {
+    grid-template-columns: 26% 1fr 3.1rem;
+  }
+}
+@media (max-width: 780px) {
+  .folio .pr .roomTop {
+    padding-top: 119px;
+    padding-bottom: 1.1rem;
+  }
+  .folio .pr .roomTop .kicker {
+    font-size: 0.79rem;
+    letter-spacing: 0.055em;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+  }
+  .folio .pr .pr-lead h1 {
+    font-size: 17.65vw;
+  }
+  .pr .pr-lead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+  .pr .pr-pass {
+    margin: 0;
+    width: fit-content;
+    box-shadow: none;
+    transform: none;
+    color: var(--night);
+    background: var(--ember);
+  }
+  .pr .pr-pass:focus-visible,
+  .pr .pr-pass:hover {
+    transform: none;
+  }
+  .pr .pr-band,
+  .pr .pr-slip {
+    display: none;
+  }
+  .pr .pr-get {
+    border: none;
+    padding: 0.8rem 1.75rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .pr .pr-get:before,
+  .pr .pr-get:after {
+    top: calc(50% - 0.45rem);
+  }
+  .pr .roomMenu {
+    margin-top: 1.4rem;
+    padding-top: 0.72rem;
+    gap: 0 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.925rem;
+  }
+  .pr .broadcast .play {
+    width: 46px;
+  }
+  .pr .pr-rows li {
+    gap: 0.55rem;
+  }
+  .pr .pr-rows a {
+    grid-template-columns: minmax(0, 1fr) 3.2rem;
+    gap: 0.28rem 0.7rem;
+  }
+  .pr .pr-rows strong {
+    grid-column: 1/-1;
+  }
+  .pr .pr-date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pr .pr-desk {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .pr .pr-desk p {
+    max-width: 41ch;
+  }
+  .folio .pr .archive h2 {
+    font-size: 14.6vw;
+  }
+  .folio .pr .resources h2 {
+    font-size: 16.75vw;
+  }
+  .pr .archive .sectionHead {
+    margin-bottom: 1.25rem;
+  }
+}
+@media (max-width: 540px) {
+  .pr .formats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    width: 100%;
+    gap: 0.25rem;
+  }
+  .pr .formats button {
+    padding: 0.55rem 0.24rem;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .pr .pr-result {
+    column-gap: 0.75rem;
+  }
+  .pr .pr-clear,
+  .pr .pr-copy {
+    font-size: 0.875rem;
+  }
+  .pr .pr-copy {
+    gap: 0.33rem;
+  }
+  .pr .pr-result [role='status'] {
+    letter-spacing: 0;
+  }
+  .pr .roomMenu {
+    justify-content: space-between;
+    gap: 0 1rem;
+    font-size: 0.89rem;
+  }
+  .pr .photoDownloads em {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 360px) {
+  .pr .formats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pr .roomMenu {
+    font-size: 0.875rem;
+    gap: 0 0.55rem;
+  }
+  .pr .pr-result {
+    gap: 0.2rem 0.9rem;
+  }
+}
+
+@media (min-width: 541px) {
+  .pr .pr-rows li {
+    grid-template-columns: minmax(0, 1fr) 9.4rem;
+  }
+  .pr .pr-one {
+    flex-wrap: nowrap;
+  }
+}
+
+.pr .broadcast.cut0 .print img {
+  object-position: 50% 18%;
+}
+.pr .pr-pass .pr-slip img {
+  object-position: center 14%;
+}

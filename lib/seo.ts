@@ -8,7 +8,7 @@ export async function publicHost() {
   return process.env.VERCEL_ENV === 'production' && (host === 'www.bcooks.com' || host === 'bcooks.com')
 }
 
-export async function pageMetadata(path: '/' | '/media'): Promise<Metadata> {
+export async function pageMetadata(path: '/' | '/media' | '/notes'): Promise<Metadata> {
   if (!(await publicHost())) return { robots: { index: false, follow: false } }
   return {
     robots: { index: true, follow: true },

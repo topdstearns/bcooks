@@ -17,7 +17,7 @@ export default async function Home() {
       jobTitle: 'Executive Chef',
       sameAs: [ig],
       url: 'https://www.bcooks.com/',
-      image: 'https://www.bcooks.com/images/bobby-stearns.jpg',
+      image: 'https://www.bcooks.com/film/portrait-loop.webp',
       worksFor: {
         '@type': 'Restaurant',
         name: 'Ophelia’s Restaurant & Inn',

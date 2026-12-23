@@ -54,7 +54,7 @@ try {
   }
   for (const domain of ['www.bcooks.com', 'bcooks.com', 'preview.vercel.app']) {
     const preview = domain.endsWith('vercel.app')
-    for (const path of ['/', '/media', '/studio']) {
+    for (const path of ['/', '/media', '/notes', '/studio']) {
       const page = await read(domain, path)
       if (path === '/studio') {
         assert.equal(page.status, 307)
@@ -74,6 +74,29 @@ try {
       if (path === '/') {
         for (const anchor of ['portfolio', 'chef', 'food', 'story', 'press', 'contact'])
           assert.ok(page.body.includes('id="' + anchor + '"'))
+      }
+      if (path === '/notes') {
+        assert.match(page.body, /id="burger"/)
+        assert.match(page.body, /One condiment for life/)
+        assert.equal([...page.body.matchAll(/role="radio"/g)].length, 7)
+        assert.equal([...page.body.matchAll(/role="tab"/g)].length, 4)
+      }
+      if (path === '/media') assert.match(page.body, /id="press-list"/)
+      if (path === '/') {
+        assert.match(page.body, /href="\/notes#burger"/)
+        assert.match(page.body, /Play Root beer with ribs at 51 seconds/)
+        assert.match(page.body, /Watch Bobby cook/)
+        assert.match(page.body, /src="\/film\/portrait-loop\.webp"/)
+        assert.match(page.body, /aria-label="Previous portrait"/)
+        assert.match(page.body, /aria-label="Next portrait"/)
+        assert.doesNotMatch(page.body, /id="chef-edge"/)
+      }
+      const kind = path === '/' ? 'home' : path.slice(1)
+      for (const field of ['og:image', 'twitter:image']) {
+        assert.ok(
+          page.body.includes(field + '" content="https://www.bcooks.com/images/share-' + kind + '.jpg"'),
+          field + ' ' + path,
+        )
       }
       const hidden = preview
       assert.ok(
@@ -95,10 +118,32 @@ try {
     assert.equal(sitemap.status, 200)
     assert.equal(robots.body.includes('Sitemap: https://www.bcooks.com/sitemap.xml'), !preview)
     assert.equal(sitemap.body.includes('<loc>https://www.bcooks.com/media</loc>'), !preview)
+    assert.equal(sitemap.body.includes('<loc>https://www.bcooks.com/notes</loc>'), !preview)
     assert.doesNotMatch(sitemap.body, /studio/)
     assert.equal((await read(domain, '/api/desk')).status, 503)
   }
   const domain = 'www.bcooks.com'
+  for (const file of ['portrait-loop.mp4', 'portrait-loop-lite.mp4', 'kiss.mp4', 'polly-lite.mp4']) {
+    const sample = await read(domain, '/film/' + file, { range: 'bytes=0-99' })
+    assert.equal(sample.status, 206)
+    assert.equal(sample.headers['content-type'], 'video/mp4')
+  }
+  assert.equal((await read(domain, '/qa.html')).status, 404)
+  for (const file of [
+    'Bobby-Stearns-Kitchen-Notes.pdf',
+    'Bobby-Stearns-Press.pdf',
+    'Bobby-Stearns-Card.pdf',
+  ]) {
+    const response = await read(domain, '/press/' + file)
+    assert.equal(response.status, 200)
+    assert.match(response.headers['content-type'], /^application\/pdf/)
+  }
+  for (const kind of ['home', 'notes', 'media']) {
+    assert.match(
+      (await read(domain, '/images/share-' + kind + '.jpg')).headers['content-type'],
+      /^image\/jpeg/,
+    )
+  }
   assert.match((await read(domain, '/film/en.vtt')).body, /^WEBVTT/)
   assert.match(
     (await read(domain, '/press/Bobby-Stearns-Media-Kit.pdf')).headers['content-type'],

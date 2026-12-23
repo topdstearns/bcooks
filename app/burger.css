@@ -1,0 +1,357 @@
+/* From the archive, July 2014. Keep all print and interaction styles local. */
+.bb-stack {
+  --bb-red: #b83318;
+  position: relative;
+  background: var(--paper, #f7f4eb);
+  color: var(--night, #181816);
+  font:
+    400 1rem/1.5 Body,
+    sans-serif;
+  border-block-start: var(--rule, 1px solid #18181652);
+  padding-block: clamp(4rem, 7vw, 8rem);
+}
+
+.bb-stack .bb-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  grid-template-areas: 'art preamble' 'art recipe';
+  column-gap: clamp(36px, 6vw, 108px);
+  grid-template-rows: auto auto;
+  align-content: center;
+}
+.bb-stack .bb-preamble {
+  grid-area: preamble;
+  align-self: end;
+  max-width: 39rem;
+}
+.bb-stack .bb-preamble h2 {
+  color: inherit;
+  margin: clamp(0.75rem, 1.2vw, 1.375rem) 0 0;
+  text-transform: uppercase;
+  font:
+    400 clamp(3.2rem, 6.3vw, 7.25rem) / 1.025 Display,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.bb-stack .bb-preamble h2 span {
+  color: var(--ember, #fa4928);
+}
+.bb-stack .bb-issue,
+.bb-stack .bb-select > span:first-child,
+.bb-stack .bb-pick {
+  font:
+    500 0.84rem/1.5 Mono,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.bb-stack .bb-issue {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0;
+}
+.bb-stack .bb-issue span {
+  color: var(--bb-red);
+}
+.bb-stack .bb-preamble .bb-deck {
+  max-width: 49ch;
+  font-size: clamp(1rem, 1.23vw, 1.3rem);
+  line-height: 1.54;
+  letter-spacing: -0.012em;
+  margin: 1.1em 0 0;
+  text-wrap: pretty;
+}
+.bb-stack .bb-drawing {
+  grid-area: art;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, clamp(29rem, 36vw, 43rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+.bb-stack .bb-print {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2/3;
+  display: block;
+  isolation: isolate;
+}
+.bb-stack .bb-stage,
+.bb-stack .bb-piece,
+.bb-stack .bb-shade {
+  transform-origin: 0 0;
+  transition:
+    transform 0.62s cubic-bezier(0.47, 0, 0.16, 1),
+    color 0.21s;
+}
+.bb-stack .bb-stage {
+  transition-duration: 0.72s;
+}
+.bb-stack .bb-piece {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bb-stack .bb-shade {
+  pointer-events: none;
+}
+.bb-stack .bb-cue {
+  pointer-events: none;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.22s;
+}
+.bb-stack .bb-toggle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 48px;
+  color: var(--paper, #f7f4eb);
+  font:
+    700 1rem/1.3 Body,
+    sans-serif;
+  border-radius: 4rem;
+  text-align: center;
+  padding: 0.8rem 1.4rem;
+  background: var(--night, #181816);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.bb-stack .bb-toggle svg {
+  color: var(--ember, #fa4928);
+  flex-shrink: 0;
+}
+.bb-stack .bb-recipe {
+  grid-area: recipe;
+  align-self: start;
+  margin-top: 1.6rem;
+  max-width: 38rem;
+}
+.bb-stack .bb-pick {
+  margin: 0 0 0.6rem;
+  color: #57564f;
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+}
+.bb-stack .bb-list {
+  border-top: 1px solid #18181664;
+}
+.bb-stack .bb-list button {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  color: var(--night, #181816);
+  font:
+    550 clamp(1rem, 1.24vw, 1.38rem) / 1.25 Body,
+    sans-serif;
+  letter-spacing: -0.01em;
+  min-height: 2.8rem;
+  padding-block: 0.55em;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #18181648;
+  transition: color 0.2s;
+}
+.bb-stack .bb-list button[aria-checked='true'] {
+  font-weight: 750;
+  color: var(--bb-red);
+  border-bottom-color: var(--bb-red);
+}
+.bb-stack .bb-mark {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 4px;
+  border: 1.3px solid currentColor;
+}
+.bb-stack .bb-mark:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 0.2s ease-out;
+}
+.bb-stack button[aria-checked='true'] .bb-mark:after {
+  transform: scale(1);
+}
+.bb-stack .bb-select {
+  display: none;
+}
+.bb-stack .bb-note {
+  display: flex;
+  margin-top: 1.25rem;
+  min-height: 5em;
+  color: var(--night, #181816);
+  font:
+    400 clamp(1rem, 1.1vw, 1.22rem) / 1.55 Body,
+    sans-serif;
+  max-width: 49ch;
+}
+.bb-stack .bb-note p {
+  margin: 0;
+  animation: bb-ink 0.24s ease-out;
+  text-wrap: pretty;
+}
+.bb-stack .bb-reader {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bb-stack .bb-credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--ember, #fa4928);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.32em;
+}
+
+@keyframes bb-ink {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: hover) {
+  .bb-stack .bb-piece:hover {
+    color: var(--bb-red) !important;
+  }
+  .bb-stack .bb-toggle:hover {
+    background: var(--ember, #fa4928);
+    color: var(--night, #181816);
+  }
+  .bb-stack .bb-toggle:hover svg {
+    color: inherit;
+  }
+  .bb-stack .bb-credit:hover,
+  .bb-stack .bb-list button:hover {
+    color: var(--bb-red);
+  }
+}
+@media (min-width: 800px) and (max-width: 1070px) {
+  .bb-stack .bb-spread {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4vw;
+  }
+}
+@media (max-width: 799px) {
+  .bb-stack {
+    padding-block: 3.35rem 2.85rem;
+  }
+  .bb-stack .bb-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'preamble' 'art' 'recipe';
+    row-gap: 1.4rem;
+  }
+  .bb-stack .bb-preamble,
+  .bb-stack .bb-recipe {
+    justify-self: center;
+    width: min(100%, 33rem);
+  }
+  .bb-stack .bb-preamble h2 {
+    font-size: clamp(2.95rem, 14vw, 5.5rem);
+  }
+  .bb-stack .bb-drawing {
+    width: min(82%, 38svh, 22rem);
+    max-width: 22rem;
+    min-width: min(100%, 14rem);
+    gap: 0.9rem;
+  }
+  .bb-stack .bb-toggle {
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+  }
+  .bb-stack .bb-recipe {
+    margin-top: 0;
+  }
+  .bb-stack .bb-list,
+  .bb-stack .bb-pick {
+    display: none;
+  }
+  .bb-stack .bb-select {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .bb-stack .bb-drop {
+    display: grid;
+    width: 100%;
+    position: relative;
+  }
+  .bb-stack .bb-drop select {
+    color: var(--bb-red);
+    appearance: none;
+    width: 100%;
+    padding: 0.5rem 2rem 0.5rem 0;
+    min-height: 52px;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid currentColor;
+    border-radius: 0;
+    font:
+      700 1.25rem/1.35 Body,
+      sans-serif;
+  }
+  .bb-stack .bb-drop:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: calc(50% - 0.48rem);
+    right: 0.5rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-width: 0 0.13rem 0.13rem 0;
+    border-color: var(--bb-red);
+    border-style: solid;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .bb-stack .bb-note {
+    margin-top: 0.9rem;
+    min-height: 6.5em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-stack *,
+  .bb-stack *:before,
+  .bb-stack *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 800px) {
+  .bb-stack .bb-drawing {
+    max-width: max(315px, 46svh);
+  }
+  .bb-stack {
+    padding-block: clamp(46px, 6.2svh, 100px);
+  }
+}
