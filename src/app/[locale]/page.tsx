@@ -1,136 +1,22 @@
-import React from 'react';
+import Image from 'next/image';
+import {createCms} from 'v0-cms';
+import config from '../../../v0-cms.config';
+import {ChefCover} from '@/components/ChefCover';
+import {ChefGallery} from '@/components/ChefGallery';
+import {KitchenJournal} from '@/components/KitchenJournal';
+import {PressArchive} from '@/components/PressArchive';
+import './showcase.css';
+import './edition.css';
 
-import { Heading, Flex, Text, Button,  Avatar, RevealFx } from '@/once-ui/components';
-import { Projects } from '@/components/work/Projects';
-
-import { baseURL, routes, renderContent } from '@/app/resources'; 
-import { Mailchimp } from '@/components';
-import { Posts } from '@/components/blog/Posts';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
-import { useTranslations } from 'next-intl';
-
-export async function generateMetadata(
-	{params: {locale}}: { params: { locale: string }}
-) {
-	const t = await getTranslations();
-    const { home } = renderContent(t);
-	const title = home.title;
-	const description = home.description;
-	const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
-
-	return {
-		title,
-		description,
-		openGraph: {
-			title,
-			description,
-			type: 'website',
-			url: `https://${baseURL}/${locale}`,
-			images: [
-				{
-					url: ogImage,
-					alt: title,
-				},
-			],
-		},
-		twitter: {
-			card: 'summary_large_image',
-			title,
-			description,
-			images: [ogImage],
-		},
-	};
-}
-
-export default function Home(
-	{ params: {locale}}: { params: { locale: string }}
-) {
-	unstable_setRequestLocale(locale);
-	const t = useTranslations();
-	const { home, about, person, newsletter } = renderContent(t);
-	return (
-		<Flex
-			maxWidth="m" fillWidth gap="xl"
-			direction="column" alignItems="center">
-			<script
-				type="application/ld+json"
-				suppressHydrationWarning
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify({
-						'@context': 'https://schema.org',
-						'@type': 'WebPage',
-						name: home.title,
-						description: home.description,
-						url: `https://${baseURL}`,
-						image: `${baseURL}/og?title=${encodeURIComponent(home.title)}`,
-						publisher: {
-							'@type': 'Person',
-							name: person.name,
-							image: {
-								'@type': 'ImageObject',
-								url: `${baseURL}${person.avatar}`,
-							},
-						},
-					}),
-				}}
-			/>
-			<Flex
-				fillWidth
-				direction="column"
-				paddingY="l" gap="m">
-					<Flex
-						direction="column"
-						fillWidth maxWidth="s" gap="m">
-						<RevealFx translateY="4">
-							<Heading
-								wrap="balance"
-								variant="display-strong-l">
-								{home.headline}
-							</Heading>
-						</RevealFx>
-						<RevealFx translateY="8" delay={0.2}>
-							<Text
-								wrap="balance"
-								onBackground="neutral-weak"
-								variant="body-default-l">
-								{home.subline}
-							</Text>
-						</RevealFx>
-						<RevealFx translateY="12" delay={0.4}>
-							<Button
-								data-border="rounded"
-								href={`/${locale}/about`}
-								variant="tertiary"
-								suffixIcon="chevronRight"
-								size="m">
-								<Flex
-									gap="8"
-									alignItems="center">
-									{about.avatar.display && (
-										<Avatar
-											style={{marginLeft: '-0.75rem', marginRight: '0.25rem'}}
-											src={person.avatar}
-											size="m"/>
-										)}
-										{t("about.title")}
-								</Flex>
-							</Button>
-						</RevealFx>
-					</Flex>
-				
-			</Flex>
-			<RevealFx translateY="16" delay={0.6}>
-				<Projects range={[1,1]} locale={locale}/>
-			</RevealFx>
-			{routes['/blog'] && (
-				<Flex fillWidth paddingX="20">
-					<Posts range={[1,2]} columns="2" locale={locale}/>
-				</Flex>
-			)}
-			<Projects range={[2]} locale={locale}/>
-			{ newsletter.display &&
-				<Mailchimp newsletter={newsletter} />
-			}
-		</Flex>
-	);
+const cms = createCms({config});
+export default async function Home() {
+  const [entries, profile, coverage] = await Promise.all([cms.getEntries('plates'), cms.getEntry('profile','bobby'), cms.getEntry('press','coverage')]);
+  const plates = entries.map(entry => entry.data).sort((a,b) => a.order-b.order);
+  return <><a className="skip" href="#home">Skip to content</a>
+    <header><div className="masthead"><a className="brand" href="#home" aria-label="B Cooks home">B<span>cooks</span>.</a><nav aria-label="Main navigation"><a href="#portfolio">Plates</a><a href="#press">Press & TV</a><a href="#chef">Bio</a></nav></div></header>
+    <main id="home"><ChefCover plate={plates[0]}/>
+    <section id="portfolio" className="chapter"><p className="kicker">From the kitchen</p><h2>Selected plates.</h2><ChefGallery plates={plates.slice(1)}/></section>
+    {coverage && <PressArchive archive={coverage.data}/>}
+    <section id="chef" className="chapter biography"><div><p className="kicker">Biography</p><h2>{profile?.data.title}</h2><div className="chef-photo"><Image src="/images/avatar.jpg" alt="Bobby Stearns working at the stove" fill sizes="(min-width: 800px) 44vw, 90vw"/></div></div><div><p className="lead">{profile?.data.description}</p><p>{profile?.data.experience}</p><div className="kitchen-links"><p className="kicker">On Independence Square</p><a href="https://opheliasrestaurant.com/about/">Ophelia’s Restaurant & Inn <span aria-hidden="true">↗</span></a><a href="https://cafeveronarestaurant.com/about/">Café Verona <span aria-hidden="true">↗</span></a></div></div></section>
+    <KitchenJournal/></main><footer><a className="brand" href="#home" aria-label="B Cooks, back to top">B<span>cooks</span>.</a><a href="#home">Back to top ↑</a></footer></>;
 }

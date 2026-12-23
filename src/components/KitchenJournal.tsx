@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+export const instagram='https://www.instagram.com/bobbycookskc/';
+export function KitchenJournal(){const [open,setOpen]=useState(false);return <section id="journal" className="journal"><div><span className="eyebrow">Kitchen journal</span><h2>Off the pass.</h2><p>For the latest plates, photos and reels, follow Bobby behind the scenes at <a href={instagram}>@bobbycookskc</a>.</p></div><div className="journal-actions"><button className="button outline" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close Instagram preview':'Preview Instagram'} <span>{open?'−':'+'}</span></button><a className="textlink" href={instagram}>Open on Instagram ↗</a></div>{open&&<iframe title="Bobby Stearns’s public Instagram profile" src={`${instagram}embed/`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>}</section>}

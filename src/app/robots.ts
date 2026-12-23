@@ -1,12 +1,1 @@
-import { baseURL } from '@/app/resources'
-
-export default function robots() {
-    return {
-        rules: [
-            {
-                userAgent: '*',
-            },
-        ],
-        sitemap: `${baseURL}/sitemap.xml`,
-    }
-}
+export default function robots(){return {rules:{userAgent:'*',allow:'/'},sitemap:'https://www.bcooks.com/sitemap.xml'}}
